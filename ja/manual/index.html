@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>マニュアル · FRUMMINGO</title>
+<meta name="description" content="FRUMMINGO のマニュアル。M-VAVE FM-1 のファームウェア。">
+<style>
+/* paper and ink: warm white paper, ink-blue type, vermilion for what is played, mustard for asides; a shade of the
+   paper for code and callouts (CTL-1's; a firmware may restyle its site) */
+:root {
+  --paper: #fbf8f1; --sheet: #efe9dc; --rule: #ddd4c2; --ink: #1e2b5a; --muted: #5d6585;
+  --hot: #e5482e; --hot-t: #f8d3c9; --cool: #d9a21b; --cool-t: #f5e4b8;
+  --hot-ink: #c23a22;                                 /* the vermilion as text: 4.5:1 on the paper */
+  color-scheme: light;
+}
+body {
+  background: var(--paper); color: var(--ink); margin: 0;
+  font: 400 17px/1.6 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  padding-inline: 16px; padding-block: 32px 64px;
+}
+main { max-width: 46rem; margin: 0 auto; }
+.page > .site { max-width: 46rem; margin-inline: auto; }
+main:focus { outline: none; }
+h1, h2, h3 { font-family: inherit; text-wrap: balance; line-height: 1.2; }
+h1 { font-size: 2.2rem; font-weight: 700; margin: 0 0 .4rem; letter-spacing: .02em; }
+h2 { font-size: 1.3rem; font-weight: 700; margin: 3rem 0 .8rem; padding-top: .8rem; border-top: 2px solid var(--ink); }
+h2 .num { color: var(--hot); margin-right: .5em; font-variant-numeric: tabular-nums; }
+h3 { font-size: 1.1rem; font-weight: 700; margin: 2rem 0 .5rem; }
+p, li { max-width: 65ch; }
+p { margin: 0 0 1rem; }
+ul, ol { padding-left: 1.3rem; margin: 0 0 1rem; }
+li { margin: .2rem 0; }
+li::marker { color: var(--hot); }
+strong { font-weight: 700; }
+a { color: var(--ink); text-decoration-color: var(--hot); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { background: var(--hot-t); }
+:focus-visible { outline: 3px solid var(--hot-ink); outline-offset: 2px; }
+.skip { position: absolute; left: 16px; top: -100px; background: var(--ink); color: var(--paper); padding: 8px 14px; border-radius: 0 0 6px 6px; z-index: 1; }
+.skip:focus { top: 0; }
+code, pre { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .86em; }
+code { background: var(--sheet); padding: .08em .35em; border-radius: 3px; }
+pre { background: var(--sheet); border-radius: 6px; padding: 14px 16px; overflow-x: auto; line-height: 1.45; margin: 0 0 1.2rem; }
+pre code { background: none; padding: 0; font-size: inherit; }
+hr { display: none; }
+.table { overflow-x: auto; margin: 0 0 1.3rem; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; vertical-align: top; padding: .45rem .7rem .45rem 0; border-bottom: 1px solid var(--rule); }
+th { font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: .78rem; color: var(--muted); border-bottom: 2px solid var(--ink); }
+td:first-child { white-space: nowrap; }
+.lede { margin-bottom: 1.6rem; }
+.status { background: var(--sheet); border-radius: 6px; padding: 12px 16px; }
+.status p { margin: 0; }
+.site { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1.2rem; margin: 0 0 1.6rem; padding-bottom: .5rem; border-bottom: 2px solid var(--ink); }
+.site .home { font-size: 1.1rem; font-weight: 700; letter-spacing: .04em; color: var(--ink); text-decoration: none; }
+.site .home:hover { color: var(--hot-ink); background: none; }
+.site nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: .2rem 1rem; font-size: .92rem; }
+.site nav a { color: var(--ink); text-underline-offset: 3px; }
+.site nav a[aria-current] { text-decoration: none; color: var(--hot-ink); }
+a.home { color: inherit; text-decoration: none; }
+a.home:hover { background: none; color: var(--hot-ink); }
+main > a.home { display: inline-block; font-size: .9rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 .4rem; }
+.callout { border-left: 4px solid var(--cool); background: var(--cool-t); padding: 10px 16px; margin: 0 0 1.2rem; max-width: 65ch; border-radius: 0 6px 6px 0; }
+.callout p { margin: 0; }
+details { background: var(--sheet); border-radius: 6px; padding: 0 16px; margin: 0 0 1.2rem; }
+details > summary { cursor: pointer; padding: 10px 0; }
+details[open] > summary { margin-bottom: .4rem; }
+details > :last-child { margin-bottom: 1rem; }
+.swatch { display: inline-block; width: .7em; height: .7em; margin-right: .4em; vertical-align: .02em; }
+nav.contents ol { columns: 2 14rem; column-gap: 2rem; padding-left: 1.3rem; }
+.figs { display: flex; flex-wrap: wrap; gap: 20px; margin: .4rem 0 1.6rem; }
+figure { margin: 0; flex: 0 1 auto; }
+figure img { display: block; max-width: 100%; height: auto; }
+figure.shot img { width: 300px; image-rendering: pixelated; border-radius: 4px; box-shadow: 0 0 0 1px var(--rule); }
+figure.wide { flex-basis: 100%; }
+figure.wide img { width: 100%; }
+figcaption { color: var(--muted); font-size: .88rem; margin-top: .4rem; max-width: 300px; }
+figure.wide figcaption { max-width: none; }
+nav.contents li { break-inside: avoid; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+.site .lang { display: flex; gap: .55rem; align-items: center; margin-left: .4rem; }
+.site .lang a { display: inline-flex; opacity: .4; border: 0; }
+.site .lang a:hover { opacity: .8; background: none; }
+.site .lang a[aria-current] { opacity: 1; }
+.site .lang svg { display: block; border-radius: 2px; box-shadow: 0 0 0 1px rgba(30, 43, 90, .25); }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">本文へ</a>
+<div class="page">
+<header class="site"><a class="home" href="../">FRUMMINGO</a><nav><a href="../../emu/">エミュレータ</a><a href="../../install/">インストール</a><a href="../manual/" aria-current="page">マニュアル</a><a href="https://github.com/ppkt0/frummingo">ソース</a></nav><div class="lang" role="navigation" aria-label="Language"><a href="../../manual/" lang="en" hreflang="en" title="English" aria-label="English"><svg viewBox="0 0 60 30" width="21" height="14" aria-hidden="true"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#c8102e" stroke-width="2"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></svg></a><a href="./" lang="ja" hreflang="ja" title="日本語" aria-label="日本語" aria-current="true"><svg viewBox="0 0 30 20" width="21" height="14" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#bc002d"/></svg></a></div></header>
+<main id="content" tabindex="-1"><h1>マニュアル</h1>
+<p class="lede">Frummingo の操作一覧です。6 トラック（T1〜T6）、各トラックに Frum FM エンジンの音色が 1 つ、4 小節 × 16 ステップのパターンが 1 つ。音色はカテゴリ別の RANDOM で作り、キットはスタイル別の RANDOM ALL で丸ごと作ります。</p>
+<h2 id="s1"><span class="num">1</span>最初に</h2>
+<p>電源を入れると、<strong>BOOT RND が ON（既定）の間は毎回新しいキット</strong>が生成されて鳴らせる状態になります。気に入ったキットを残したいときは、MORE ページ（SEL を押しながら SELECT を左端まで回す）で BOOT RND を OFF にしてから <strong>SAVE</strong> を押してください。SAVE は全トラックのパッチ、パターン、BPM をフラッシュに保存し、次回起動時に復元します。</p>
+<div class="callout"><p>画面はパフォーマンス表示です。ステップのグリッドは画面には出ず、白鍵の LED が表示中の小節の 16 ステップを示します。</p></div>
+<h2 id="s2"><span class="num">2</span>ボタン</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table: ボタン (操作, 機能)"><table><thead><tr><th>操作</th><th>機能</th></tr></thead><tbody><tr><td><strong>REC = RANDOM</strong></td><td>編集中トラックを、ALGO ノブで選んだカテゴリでランダム化（画面の大きなバー）。マクロは中立に戻る</td></tr><tr><td><strong>ARP = RANDOM ALL</strong></td><td>STYLE でキットを丸ごと生成: BPM、キー、T1 KICK / T2 SNARE / T3 HIHAT / T4（スタイル別。ダブステップはウォブルのサブベース）/ T5 ノイズ（FBNOISE 中心）/ T6 声（VOCODER 中心）、各トラックの音色・ビート・音長・ベースライン・センド</td></tr><tr><td>PLAY</td><td>シーケンサの再生 / 停止</td></tr><tr><td><strong>EDIT</strong></td><td>表示・編集する小節を 1→2→3→4 と切替（ヘッダの B1〜B4）</td></tr><tr><td>白鍵 16 個</td><td>編集中トラックの、表示中の小節のステップ ON/OFF（左から 1〜16）</td></tr><tr><td>黒鍵</td><td>編集中トラックの音を手で鳴らす</td></tr><tr><td>SEQ</td><td>編集中トラックのミュート</td></tr><tr><td><strong>FX</strong></td><td>FX ページ: DLY SND（ディレイ送り）、REV SND（リバーブ送り）、DLY FB（マスター・ディレイの帰還）、REV TIME</td></tr><tr><td><strong>SEL</strong>（単押し）</td><td>KIT ページ: STYLE、BPM、SWING、DIST（マスター歪み）。押しながら SELECT を回すとページ切替</td></tr><tr><td>GLO / ENV / LFO</td><td>ページへのショートカット（GLOBAL / ENV / LFO）</td></tr><tr><td>HOME</td><td>PERFORM ページ（既定）に戻る</td></tr><tr><td>SAVE</td><td>全トラックのパッチ、パターン、BPM を保存</td></tr><tr><td>OCT− / OCT+</td><td>トラック選択 1〜6</td></tr></tbody></table></div>
+<h2 id="s3"><span class="num">3</span>ノブ</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table: ノブ (ノブ, 機能)"><table><thead><tr><th>ノブ</th><th>機能</th></tr></thead><tbody><tr><td><strong>SELECT = MORPH</strong></td><td>今の音から「同じカテゴリの別の当たり（バリアント）」へ連続的に変化（0〜100 %）。100 % を越えるとそれが新しい土台になり、次のバリアントが生まれる。左に戻せば元の音。<strong>SEL を押しながら回すとページ切替</strong>（SEQ, PERFORM, GLOBAL, ENV, PITCH, LFO, FILTER, FILT 2, OSC 1〜4, DEPTH, MTX 1〜4, FX, MASTER）</td></tr><tr><td>ALGO</td><td>RANDOM のカテゴリ: KICK SNARE HIHAT BELL VOICE SYNTH SINE NOISE GLITCH BASS SUBBASS PULSE</td></tr><tr><td>PRESET</td><td>トラック選択 1〜6</td></tr><tr><td>K1〜K4（PERFORM ページ）</td><td>カテゴリ別の <strong>マクロ</strong> 4 つ。50 が中立、1 ノブで複数パラメータが動く</td></tr><tr><td>K1〜K4（他のページ）</td><td>そのページの 4 パラメータ</td></tr><tr><td>MASTER</td><td>音量</td></tr></tbody></table></div>
+<p>マクロの割り当て:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table: ノブ (カテゴリ, K1, K2, K3, K4)"><table><thead><tr><th>カテゴリ</th><th>K1</th><th>K2</th><th>K3</th><th>K4</th></tr></thead><tbody><tr><td>KICK</td><td>LOW</td><td>PUNCH</td><td>DECAY</td><td>DRIVE</td></tr><tr><td>SNARE</td><td>TONE</td><td>NOISE</td><td>SNAP</td><td>VERB</td></tr><tr><td>HIHAT</td><td>TONE</td><td>DECAY</td><td>NOISE</td><td>SPACE</td></tr><tr><td>BASS / SUBBASS</td><td>CUTOFF</td><td>RESO</td><td>WOBBLE</td><td>DRIVE</td></tr><tr><td>メロディ系（BELL SYNTH SINE PULSE）</td><td>CUTOFF</td><td>RESO</td><td>FM</td><td>SPACE</td></tr><tr><td>ノイズ系（NOISE GLITCH）</td><td>CHAOS</td><td>PITCH</td><td>CUTOFF</td><td>MOVE</td></tr><tr><td>VOICE（ボコーダー）</td><td>VOWEL</td><td>RESO</td><td>TALK</td><td>SPACE</td></tr></tbody></table></div>
+<p>RANDOM すると中立に戻ります。保存時は MORPH の位置を土台に焼き込み、マクロは別に保存されます。</p>
+<h2 id="s4"><span class="num">4</span>ページ</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table: ページ (ページ, 出し方, K1〜K4)"><table><thead><tr><th>ページ</th><th>出し方</th><th>K1〜K4</th></tr></thead><tbody><tr><td>PERFORM（既定）</td><td>HOME</td><td>マクロ 4 つ</td></tr><tr><td>KIT</td><td>SEL 単押し</td><td>STYLE、BPM、SWING、DIST</td></tr><tr><td>FX</td><td>FX</td><td>DLY SND、REV SND、DLY FB、REV TIME</td></tr><tr><td>MORE</td><td>SEL + SELECT で左端</td><td>DLY DIV、GATE、BOOT RND</td></tr><tr><td>GLOBAL / ENV / LFO</td><td>GLO / ENV / LFO</td><td>エンジンのパラメータ</td></tr><tr><td>PITCH, FILTER, FILT 2, OSC 1〜4, DEPTH, MTX 1〜4, MASTER</td><td>SEL + SELECT</td><td>エンジンのパラメータ</td></tr></tbody></table></div>
+<p>SWING は 0〜60 %（偶数の 16 分を長く、奇数を短く）。RANDOM ALL がスタイルに応じて設定します。</p>
+<h2 id="s5"><span class="num">5</span>スタイル（RANDOM ALL）</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table: スタイル（RANDOM ALL） (STYLE, BPM, ビート, T4)"><table><thead><tr><th>STYLE</th><th>BPM</th><th>ビート</th><th>T4</th></tr></thead><tbody><tr><td>DUBSTEP（既定）</td><td>136〜144、swing 8〜22 %</td><td>キックは 1 拍目と、スネアの前後で崩す 1〜2 発。スネアは 3 拍目とゴースト。ハットは 8 分（裏拍アクセント）に 16 分のスキップ</td><td>BASS: ウォブル LFO、LP24、サブは root 中心</td></tr><tr><td>TECHNO</td><td>126〜134</td><td>四つ打ち、裏のゴースト、オフビートのハット</td><td>BASS の裏打ち、たまに SYNTH / PULSE</td></tr><tr><td>BREAKS</td><td>160〜172</td><td>アーメン風のシンコペーション、スネアのゴースト多め、16 分ハット</td><td>リースベース</td></tr><tr><td>BOOMBAP</td><td>86〜94</td><td>1 拍目のブームとシンコペ、太いバックビート、8 分ハット</td><td>SYNTH / BELL / VOICE の疎な長い音</td></tr><tr><td>PANSONIC</td><td>124〜128、swing 0</td><td>floor（冷たい四つ打ち）/ break（1 拍目とシンコペ）/ african（3 対 4 のポリリズム）をキット単位で引く。マットなキック、SINE の催眠パルス、機械パルス、808 サブ、ダブエコーのスタブ、冷たいアクセント</td><td>808 SUBBASS</td></tr><tr><td>RYOJI</td><td>66〜74、拍無し</td><td>長い平坦な SINE、SINE の PIP、NOISE の大きなバースト、孤立したヒット</td><td>—</td></tr><tr><td>URUSAI</td><td>160〜176</td><td>ガバの四つ打ちかアーメン風、刻んだゴースト、ラチェット連打、長い叫び</td><td>リースベース</td></tr><tr><td>ANY</td><td>—</td><td>上のどれか</td><td>—</td></tr></tbody></table></div>
+<h2 id="s6"><span class="num">6</span>USB MIDI</h2>
+<p>USB で PC に繋ぐと MIDI デバイスとして見えます。チャンネル 1〜6 のノートでトラック 1〜6 が鳴ります。</p>
+<h2 id="s7"><span class="num">7</span>困ったとき</h2>
+<ul><li>起動しない、画面が変: 電源を入れ直す。fm1-base のセーフモードが出たら、Install ページから書き直せます。</li><li>書き込み中に止まった: ケーブルを替え、ハブを外して PC に直結し、Install をもう一度。</li><li>音が出ない: MASTER を上げる。PLAY が止まっていないか確認する。</li></ul>
+</main>
+</div>
+</body>
+</html>
